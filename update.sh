@@ -24,6 +24,7 @@ charts=(
 	'penpot|penpot/penpot'
 	'nextcloud|nextcloud/nextcloud'
 	'vaultwarden|vaultwarden/vaultwarden'
+	'jellyfin|jellyfin/jellyfin'
 )
 
 for entry in "${charts[@]}"; do

@@ -26,6 +26,9 @@ kubernetesURL: "https://kubernetes.default"
 # -- The Jenkins credentials to access the Kubernetes API server. For the default cluster it is not needed.
 credentialsId:
 
+# -- PEM encoded CA certificate used to verify the Kubernetes API server, for example a remote cluster signed by a private CA. This corresponds to the "Kubernetes server certificate key" field in the kubernetes plugin UI. It is ignored when `agent.skipTlsVerify` is `true`. Never put a private key here.
+kubernetesServerCertificate:
+
 # -- Enables rendering of the helm.sh/chart label to the annotations
 renderHelmLabels: true
 
@@ -167,9 +170,9 @@ controller:
   #     value: "http://192.168.64.1:3128"
 
   # Set min/max heap here if needed with "-Xms512m -Xmx512m"
-  # -- Append to `JAVA_OPTS` env var
+  # -- Append to `JAVA_OPTS` env var. Put JVM options and system properties (`-D...`) here. Line breaks are replaced with spaces
   javaOpts:
-  # -- Append to `JENKINS_OPTS` env var
+  # -- Append to `JENKINS_OPTS` env var. These are Jenkins command line arguments (`--...`), so system properties (`-D...`) belong in `javaOpts`. Line breaks are replaced with spaces
   jenkinsOpts:
 
   # If you are using the ingress definitions provided by this chart via the `controller.ingress` block,
@@ -1305,6 +1308,7 @@ additionalAgents: {}
 # default additionalAgents with the additionalClouds.additionalAgents set
 # additionalAgentsOverride to `true`.
 # To override inherited cloud traits, set controller.cloudTraits for that cloud (use [] to clear them).
+# To override the inherited server certificate, set kubernetesServerCertificate for that cloud (use "" to clear it).
 additionalClouds: {}
 #  remote-cloud-1:
 #    kubernetesURL: https://api.remote-cloud.com

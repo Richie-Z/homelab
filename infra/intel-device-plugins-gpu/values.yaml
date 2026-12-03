@@ -1,0 +1,8 @@
+name: gpudeviceplugin
+
+sharedDevNum: 4
+nodeFeatureRule: false
+enableMonitoring: false
+
+nodeSelector:
+  intel.feature.node.kubernetes.io/gpu: "true"

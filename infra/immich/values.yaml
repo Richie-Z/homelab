@@ -31,6 +31,15 @@ valkey:
 
 machine-learning:
   enabled: true
+  controllers:
+    main:
+      containers:
+        main:
+          image:
+            tag: v3.4.1-openvino
+          resources:
+            limits:
+              gpu.intel.com/i915: "1"
   persistence:
     cache:
       enabled: true
@@ -41,6 +50,13 @@ machine-learning:
 
 server:
   enabled: true
+  controllers:
+    main:
+      containers:
+        main:
+          resources:
+            limits:
+              gpu.intel.com/i915: "1"
   ingress:
     main:
       enabled: true

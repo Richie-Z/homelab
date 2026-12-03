@@ -25,6 +25,7 @@ charts=(
 	'nextcloud|nextcloud/nextcloud'
 	'vaultwarden|vaultwarden/vaultwarden'
 	'jellyfin|jellyfin/jellyfin'
+	'intel-device-plugins-gpu|intel/intel-device-plugins-gpu'
 )
 
 for entry in "${charts[@]}"; do

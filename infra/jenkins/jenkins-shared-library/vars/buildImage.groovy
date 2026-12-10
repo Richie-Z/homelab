@@ -70,7 +70,7 @@ def call(Map config = [:]) {
               --authfile "$AUTHFILE" \
               --file "$DOCKERFILE_PATH" \
               --tag "$IMAGE" \
-              $BUILD_ARGS \
+              ${BUILD_ARGS:-} \
               "$CONTEXT"
         '''
       )

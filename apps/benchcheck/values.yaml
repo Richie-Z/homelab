@@ -1,7 +1,7 @@
 deployment:
   replicas: 1
   image:
-    repository: harbor.dreadwrym.my.id/apps/bench-check
+    repository: harbor.dreadwrym.my.id/apps/benchcheck
     tag: "8803485"
     pullPolicy: IfNotPresent
   containerSecurityContext:

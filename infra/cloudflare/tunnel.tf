@@ -10,6 +10,6 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "this" {
   source     = "cloudflare"
 
   config = {
-    ingress = concat(local.tunnel_ingress, [{ service = "http_status:404" }])
+    ingress = concat(local.tunnel_ingress, [local.tunnel_apex], [{ service = "http_status:404" }])
   }
 }

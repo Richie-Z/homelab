@@ -104,6 +104,12 @@ locals {
 
   tunnel_origin = "http://192.168.18.43:80"
 
+  tunnel_apex = {
+    hostname       = var.zone_name
+    service        = local.tunnel_origin
+    origin_request = null
+  }
+
   tunnel_hosts = [
     { name = "ssh", service = "ssh://localhost:22", origin_request = {} },
     { name = "harbor" },

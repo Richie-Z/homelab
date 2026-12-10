@@ -9,6 +9,15 @@ resource "cloudflare_dns_record" "tunnel" {
   ttl     = 1
 }
 
+resource "cloudflare_dns_record" "tunnel_apex" {
+  zone_id = var.zone_id
+  name    = var.zone_name
+  type    = "CNAME"
+  content = "${cloudflare_zero_trust_tunnel_cloudflared.this.id}.cfargotunnel.com"
+  proxied = true
+  ttl     = 1
+}
+
 
 // FRP tunnel
 resource "cloudflare_dns_record" "immich" {

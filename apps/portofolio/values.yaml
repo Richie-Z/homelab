@@ -4,6 +4,7 @@ deployment:
     repository: harbor.dreadwrym.my.id/apps/portofolio
     tag: "8803485"
     pullPolicy: IfNotPresent
+  containerSecurityContext: {}
   ports:
     - name: http
       containerPort: 8080

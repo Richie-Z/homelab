@@ -424,8 +424,8 @@ controller:
   installPlugins:
     - kubernetes:4560.vc25b_83890c34
     - workflow-aggregator:608.v67378e9d3db_1
-    - git:5.11.0
-    - configuration-as-code:2153.v419360f1db_66
+    - git:5.11.1
+    - configuration-as-code:2160.v83dd55ee0c65
 
   # If set to false, Jenkins will download the minimum required version of all dependencies.
   # -- Download the minimum required version or latest version of all dependencies
@@ -638,12 +638,6 @@ controller:
       #   - name: REQ_TIMEOUT
       #     value: "30"
 
-      # SSH port value can be set to any unused TCP port. The default, 1044, is a non-standard SSH port that has been chosen at random.
-      # This is only used to reload JCasC config from the sidecar container running in the Jenkins controller pod.
-      # This TCP port will not be open in the pod (unless you specifically configure this), so Jenkins will not be
-      # accessible via SSH from outside the pod. Note if you use non-root pod privileges (runAsUser & fsGroup),
-      # this must be > 1024:
-      sshTcpPort: 1044
       # folder in the pod that should hold the collected dashboards:
       folder: "/var/jenkins_home/casc_configs"
 
@@ -909,9 +903,8 @@ controller:
 
   googlePodMonitor:
     # If enabled, It creates Google Managed Prometheus scraping config
+    # The PodMonitoring is created in the Jenkins namespace, because it only scrapes pods in its own namespace
     enabled: false
-    # Set a custom namespace where to deploy PodMonitoring resource
-    # serviceMonitorNamespace: ""
     scrapeInterval: 60s
     # This is the default endpoint used by the prometheus plugin
     scrapeEndpoint: /prometheus
@@ -1018,6 +1011,8 @@ agent:
   agentInjection: false
   # -- Connect to the Kubernetes API through the proxy configured in Jenkins (Manage Jenkins > System > HTTP Proxy). This flag corresponds to the "Use Jenkins Proxy" flag in kubernetes plugin UI
   useJenkinsProxy: false
+  # -- Switch `container` steps (on Linux nodes) to use an active listener over the Remoting channel instead of WebSocket exec via the Kubernetes API server. This flag corresponds to the "Use active containers" flag in kubernetes plugin UI
+  activeContainers: true
   # -- The connection timeout in seconds for connections to Kubernetes API. The minimum value is 5
   kubernetesConnectTimeout: 5
   # -- The read timeout in seconds for connections to Kubernetes API. The minimum value is 15
@@ -1040,7 +1035,7 @@ agent:
     # -- Repository to pull the agent jnlp image from
     repository: "jenkins/inbound-agent"
     # -- Tag of the image to pull
-    tag: "3396.ve02b_5cde31b_2-5-jdk25"
+    tag: "3398.v6017b_7079644-1-jdk25"
   # -- Configure working directory for default agent
   workingDir: "/home/jenkins/agent"
   nodeUsageMode: "NORMAL"
@@ -1386,9 +1381,9 @@ networkPolicy:
   internalAgents:
     # -- Allow internal agents (from the same cluster) to connect to controller. Agent pods will be filtered based on PodLabels
     allowed: true
-    # -- A map of labels (keys/values) that agent pods must have to be able to connect to controller
+    # -- A map of labels (keys/values) that agent pods must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes`
     podLabels: {}
-    # -- A map of labels (keys/values) that agents namespaces must have to be able to connect to controller
+    # -- A map of labels (keys/values) that agents namespaces must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes`
     namespaceLabels:
       {}
       # project: myproject

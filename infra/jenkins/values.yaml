@@ -109,6 +109,7 @@ controller:
           globalJobDslSecurityConfiguration:
             useScriptSecurity: false
 agent:
+  activeContainers: false
   podRetention: "Never"
   garbageCollection:
     enabled: true

@@ -66,7 +66,23 @@ def call(Map config = [:]) {
                         set -eu
 
                         repo="$(mktemp -d)"
-                        trap 'rm -rf "$repo"' EXIT
+                        askpass="$(mktemp)"
+                        trap 'rm -rf "$repo" "$askpass"' EXIT
+
+                        [ -n "${GIT_USERNAME:-}" ] && [ -n "${GIT_PASSWORD:-}" ] || {
+                            echo 'bumpGitopsTag: GIT_USERNAME/GIT_PASSWORD not set' >&2
+                            exit 1
+                        }
+
+                        {
+                            echo '#!/bin/sh'
+                            echo 'case "$1" in'
+                            echo 'Username*) echo "$GIT_USERNAME";;'
+                            echo 'Password*) echo "$GIT_PASSWORD";;'
+                            echo 'esac'
+                        } > "$askpass"
+                        chmod 700 "$askpass"
+                        export GIT_ASKPASS="$askpass"
 
                         export GIT_TERMINAL_PROMPT=0
 

@@ -86,6 +86,11 @@ def call(Map config = [:]) {
 
                         export GIT_TERMINAL_PROMPT=0
 
+                        askpass_user="$("$askpass" 'Username:')"
+                        askpass_pass="$("$askpass" 'Password:')"
+                        echo "bumpGitopsTag: askpass username length=${#askpass_user} password length=${#askpass_pass}"
+                        { echo 'protocol=https'; echo 'host=github.com'; echo; } | git credential fill | grep '^username=' || echo 'bumpGitopsTag: git credential fill returned no username'
+
                         git clone --depth 1 --branch "$BUMP_BRANCH" \
                             -- "$BUMP_REPO" "$repo"
 

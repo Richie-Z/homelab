@@ -20,8 +20,10 @@ resource "cloudflare_zero_trust_access_application" "this" {
     }
   ]
 
-  policies = [{
-    id         = local.access_policy_ids[each.value.policy]
-    precedence = 1
-  }]
+  policies = [
+    for index, policy in concat([each.value.policy], try(each.value.additional_policies, [])) : {
+      id         = local.access_policy_ids[policy]
+      precedence = index + 1
+    }
+  ]
 }

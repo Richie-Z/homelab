@@ -68,9 +68,10 @@ locals {
       policy       = "email"
     }
     opencode = {
-      name         = "opencode"
-      destinations = ["opencode.${var.zone_name}"]
-      policy       = "email"
+      name                = "opencode"
+      destinations        = ["opencode.${var.zone_name}"]
+      policy              = "email"
+      additional_policies = ["opencode_mobile"]
     }
     nextcloud = {
       name         = "nextcloud"
@@ -97,9 +98,10 @@ locals {
   }
 
   access_policy_ids = {
-    email  = cloudflare_zero_trust_access_policy.email.id
-    bypass = cloudflare_zero_trust_access_policy.bypass.id
-    penpot = local.penpot_policy_id
+    email           = cloudflare_zero_trust_access_policy.email.id
+    bypass          = cloudflare_zero_trust_access_policy.bypass.id
+    penpot          = local.penpot_policy_id
+    opencode_mobile = cloudflare_zero_trust_access_policy.opencode_mobile.id
   }
 
   tunnel_origin = "http://192.168.18.43:80"

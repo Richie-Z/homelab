@@ -42,3 +42,17 @@ resource "cloudflare_zero_trust_access_policy" "penpot" {
     rdp = {}
   }
 }
+
+resource "cloudflare_zero_trust_access_policy" "opencode_mobile" {
+  account_id = var.account_id
+  name       = "OpenCode Mobile"
+  decision   = "non_identity"
+
+  include = [
+    { service_token = { token_id = cloudflare_zero_trust_access_service_token.opencode-mobile.id } },
+  ]
+
+  connection_rules = {
+    rdp = {}
+  }
+}

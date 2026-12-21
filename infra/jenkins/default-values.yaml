@@ -548,22 +548,26 @@ controller:
         tokenGenerationOnCreationEnabled: false
         usageStatisticsEnabled: true
 
-    # Ignored if securityRealm is defined in controller.JCasC.configScripts
+    # Ignored if securityRealm is defined in controller.JCasC.configScripts.
+    # When unset and defaultConfig is true, the chart uses a local realm with the admin user:
+    #  local:
+    #    allowsSignup: false
+    #    enableCaptcha: false
+    #    users:
+    #    - id: "${chart-admin-username}"
+    #      name: "Jenkins Admin"
+    #      password: "${chart-admin-password}"
+    # Set it to an empty string to leave the securityRealm out of the default config.
     # -- Jenkins Config as Code Security Realm-section
-    securityRealm: |-
-      local:
-        allowsSignup: false
-        enableCaptcha: false
-        users:
-        - id: "${chart-admin-username}"
-          name: "Jenkins Admin"
-          password: "${chart-admin-password}"
+    securityRealm:
 
-    # Ignored if authorizationStrategy is defined in controller.JCasC.configScripts
+    # Ignored if authorizationStrategy is defined in controller.JCasC.configScripts.
+    # When unset and defaultConfig is true, the chart uses:
+    #  loggedInUsersCanDoAnything:
+    #    allowAnonymousRead: false
+    # Set it to an empty string to leave the authorizationStrategy out of the default config.
     # -- Jenkins Config as Code Authorization Strategy-section
-    authorizationStrategy: |-
-      loggedInUsersCanDoAnything:
-        allowAnonymousRead: false
+    authorizationStrategy:
 
     # -- Annotations for the JCasC ConfigMap
     configMapAnnotations: {}
@@ -589,7 +593,7 @@ controller:
         # -- Repository of the image that triggers the reload
         repository: kiwigrid/k8s-sidecar
         # -- Tag for the image that triggers the reload
-        tag: 2.15.0
+        tag: 2.18.0
       imagePullPolicy: IfNotPresent
       # -- Port for sidecar health probes
       healthPort: 8060

@@ -32,7 +32,9 @@ deployment:
 
   env:
     PAPERCLIP_DEPLOYMENT_EXPOSURE:
-      value: "private"
+      value: "public"
+    PAPERCLIP_AUTH_DISABLE_SIGN_UP:
+      value: "true"
     PAPERCLIP_PUBLIC_URL:
       value: "https://paperclip.dreadwrym.my.id"
     DATABASE_URL:

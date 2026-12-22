@@ -32,7 +32,7 @@ deployment:
 
   env:
     PAPERCLIP_DEPLOYMENT_EXPOSURE:
-      value: "public"
+      value: "private"
     PAPERCLIP_PUBLIC_URL:
       value: "https://paperclip.dreadwrym.my.id"
     DATABASE_URL:

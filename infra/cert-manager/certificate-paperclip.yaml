@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: paperclip-tls
+  namespace: paperclip
+spec:
+  secretName: paperclip-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - paperclip.dreadwrym.my.id

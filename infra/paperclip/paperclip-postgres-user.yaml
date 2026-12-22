@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: paperclip-postgres-user
+  namespace: paperclip
+stringData:
+  # sed "s|PAPERCLIP_DB_PASSWORD|$(openssl rand -hex 24)|g" ./infra/paperclip/paperclip-postgres-user.yaml | kubectl apply -f -
+  username: "paperclip"
+  password: "PAPERCLIP_DB_PASSWORD"

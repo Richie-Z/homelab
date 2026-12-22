@@ -1,0 +1,35 @@
+server:
+  deploymentExposure: "private"
+  publicUrl: "https://paperclip.dreadwrym.my.id"
+
+postgresql:
+  enabled: false
+  external:
+    host: "paperclip-postgresql-rw.paperclip.svc.cluster.local"
+    port: 5432
+    database: "paperclip"
+    username: "paperclip"
+    existingSecret: "paperclip-db"
+    sslMode: "disable"
+
+storage:
+  provider: "local_disk"
+  localDisk:
+    persistence:
+      storageClass: "local-path"
+
+persistence:
+  storageClass: "local-path"
+
+ingress:
+  enabled: true
+  className: "traefik"
+  hosts:
+    - host: paperclip.dreadwrym.my.id
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: paperclip-tls
+      hosts:
+        - paperclip.dreadwrym.my.id

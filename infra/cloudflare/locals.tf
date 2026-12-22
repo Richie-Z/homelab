@@ -57,6 +57,11 @@ locals {
       destinations = ["penpot.${var.zone_name}/mcp"]
       policy       = "penpot"
     }
+    paperclip = {
+      name         = "paperclip"
+      destinations = ["paperclip.${var.zone_name}"]
+      policy       = "bypass"
+    }
     prometheus = {
       name         = "prometheus"
       destinations = ["prometheus.${var.zone_name}"]
@@ -126,6 +131,7 @@ locals {
     { name = "argocd" },
     { name = "multica" },
     { name = "penpot" },
+    { name = "paperclip" },
     { name = "opencode", service = "http://127.0.0.1:49374" },
     { name = "nextcloud" },
     { name = "vaultwarden" },

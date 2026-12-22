@@ -34,6 +34,8 @@ spec:
             exclude: true
           - path: thirdparty/agentmemory
             exclude: true
+          - path: thirdparty/paperclip
+            exclude: true
   template:
     metadata:
       name: "{{ .path.basename }}"

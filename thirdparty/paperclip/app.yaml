@@ -69,7 +69,9 @@ deployment:
     httpGet:
       path: /api/health
       port: http
-      host: paperclip.dreadwrym.my.id
+      httpHeaders:
+        - name: Host
+          value: paperclip.dreadwrym.my.id
     periodSeconds: 10
     timeoutSeconds: 5
     failureThreshold: 30
@@ -79,7 +81,9 @@ deployment:
     httpGet:
       path: /api/health
       port: http
-      host: paperclip.dreadwrym.my.id
+      httpHeaders:
+        - name: Host
+          value: paperclip.dreadwrym.my.id
     periodSeconds: 20
     timeoutSeconds: 5
     failureThreshold: 3
@@ -89,7 +93,9 @@ deployment:
     httpGet:
       path: /api/health
       port: http
-      host: paperclip.dreadwrym.my.id
+      httpHeaders:
+        - name: Host
+          value: paperclip.dreadwrym.my.id
     periodSeconds: 10
     timeoutSeconds: 5
     failureThreshold: 3

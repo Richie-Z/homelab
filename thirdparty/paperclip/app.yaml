@@ -1,0 +1,113 @@
+persistence:
+  enabled: true
+  mountPVC: true
+  mountPath: /paperclip
+  name: paperclip-data
+  storageClass: local-path
+  storageSize: 20Gi
+
+deployment:
+  strategy:
+    type: Recreate
+  terminationGracePeriodSeconds: 90
+  image:
+    repository: ghcr.io/paperclipai/paperclip
+    tag: 2026.1214.0
+    pullPolicy: IfNotPresent
+  containerSecurityContext:
+    readOnlyRootFilesystem: false
+    runAsNonRoot: false
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: ["ALL"]
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+
+  ports:
+    - name: http
+      containerPort: 3100
+      protocol: TCP
+
+  env:
+    PAPERCLIP_DEPLOYMENT_EXPOSURE:
+      value: "public"
+    PAPERCLIP_PUBLIC_URL:
+      value: "https://paperclip.dreadwrym.my.id"
+    DATABASE_URL:
+      valueFrom:
+        secretKeyRef:
+          name: paperclip-db
+          key: database-url
+    BETTER_AUTH_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: paperclip-secrets
+          key: better-auth-secret
+    PAPERCLIP_SECRETS_MASTER_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: paperclip-secrets
+          key: master-key
+    PAPERCLIP_TOOL_ACTION_SIGNING_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: paperclip-secrets
+          key: tool-action-signing-secret
+
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+
+  startupProbe:
+    enabled: true
+    httpGet:
+      path: /api/health
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 30
+
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /api/health
+      port: http
+    periodSeconds: 20
+    timeoutSeconds: 5
+    failureThreshold: 3
+
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /api/health
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+
+service:
+  type: ClusterIP
+  ports:
+    - port: 80
+      name: http
+      protocol: TCP
+      targetPort: http
+
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: paperclip.dreadwrym.my.id
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: paperclip-tls
+      hosts:
+        - paperclip.dreadwrym.my.id

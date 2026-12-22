@@ -26,7 +26,6 @@ charts=(
 	'vaultwarden|vaultwarden/vaultwarden'
 	'jellyfin|jellyfin/jellyfin'
 	'intel-device-plugins-gpu|intel/intel-device-plugins-gpu'
-	'paperclip|osodevops/paperclip'
 )
 
 for entry in "${charts[@]}"; do

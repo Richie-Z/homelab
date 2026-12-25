@@ -42,6 +42,11 @@ locals {
       destinations = ["jenkins.${var.zone_name}"]
       policy       = "email"
     }
+    "kas-keluarga" = {
+      name         = "kas-keluarga"
+      destinations = ["kas-keluarga.${var.zone_name}"]
+      policy       = "email"
+    }
     multica = {
       name         = "multica"
       destinations = ["multica.${var.zone_name}"]
@@ -121,6 +126,7 @@ locals {
     { name = "ssh", service = "ssh://localhost:22", origin_request = {} },
     { name = "harbor" },
     { name = "jenkins" },
+    { name = "kas-keluarga" },
     { name = "bench-check" },
     { name = "agentmemory" },
     { name = "grafana" },

@@ -1,0 +1,92 @@
+persistence:
+  enabled: true
+  mountPVC: true
+  mountPath: /app/data
+  name: kas-keluarga-data
+  storageClass: local-path
+  storageSize: 1Gi
+
+deployment:
+  replicas: 1
+  strategy:
+    type: Recreate
+  image:
+    repository: harbor.dreadwrym.my.id/apps/kas-keluarga
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  containerSecurityContext:
+    readOnlyRootFilesystem: false
+    runAsNonRoot: false
+  securityContext:
+    runAsUser: 0
+    runAsGroup: 0
+    fsGroup: 0
+  ports:
+    - name: http
+      containerPort: 3000
+      protocol: TCP
+  env:
+    NODE_ENV:
+      value: "production"
+    DATABASE_PATH:
+      value: /app/data/app.db
+    AI_BASE_URL:
+      value: https://api.openai.com/v1
+    AI_MODEL:
+      value: gpt-4o-mini
+    APP_PIN:
+      valueFrom:
+        secretKeyRef:
+          name: kas-keluarga-secrets
+          key: APP_PIN
+    SESSION_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: kas-keluarga-secrets
+          key: SESSION_SECRET
+    AI_API_KEY:
+      valueFrom:
+        secretKeyRef:
+          name: kas-keluarga-secrets
+          key: AI_API_KEY
+          optional: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  readinessProbe:
+    enabled: true
+    httpGet:
+      path: /api/health
+      port: http
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /api/health
+      port: http
+    periodSeconds: 30
+    timeoutSeconds: 3
+    failureThreshold: 3
+
+service:
+  type: ClusterIP
+  ports:
+    - port: 80
+      name: http
+      protocol: TCP
+      targetPort: http
+
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: kas-keluarga.dreadwrym.my.id
+      paths:
+        - path: /
+          pathType: Prefix

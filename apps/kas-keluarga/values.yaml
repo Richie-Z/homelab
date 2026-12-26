@@ -31,9 +31,9 @@ deployment:
     DATABASE_PATH:
       value: /app/data/app.db
     AI_BASE_URL:
-      value: https://api.openai.com/v1
+      value: https://9router.dreadwrym.my.id/v1
     AI_MODEL:
-      value: gpt-4o-mini
+      value: cmc/deepseek/deepseek-v4.1-flash
     APP_PIN:
       valueFrom:
         secretKeyRef:

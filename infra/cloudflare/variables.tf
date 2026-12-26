@@ -24,3 +24,8 @@ variable "access_emails" {
   type        = set(string)
   description = "Email addresses allowed by the Access policy."
 }
+
+variable "kas_keluarga_emails" {
+  type        = set(string)
+  description = "Email addresses allowed by the Kas Keluarga Access policy."
+}

@@ -45,7 +45,7 @@ locals {
     "kas-keluarga" = {
       name         = "kas-keluarga"
       destinations = ["kas-keluarga.${var.zone_name}"]
-      policy       = "email"
+      policy       = "kas_keluarga"
     }
     multica = {
       name         = "multica"
@@ -109,6 +109,7 @@ locals {
 
   access_policy_ids = {
     email           = cloudflare_zero_trust_access_policy.email.id
+    kas_keluarga    = cloudflare_zero_trust_access_policy.kas_keluarga.id
     bypass          = cloudflare_zero_trust_access_policy.bypass.id
     penpot          = local.penpot_policy_id
     opencode_mobile = cloudflare_zero_trust_access_policy.opencode_mobile.id

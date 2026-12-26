@@ -16,6 +16,24 @@ resource "cloudflare_zero_trust_access_policy" "email" {
   }
 }
 
+resource "cloudflare_zero_trust_access_policy" "kas_keluarga" {
+  account_id = var.account_id
+  name       = "Kas Keluarga"
+  decision   = "allow"
+
+  include = [
+    for email in var.kas_keluarga_emails : {
+      email = {
+        email = email
+      }
+    }
+  ]
+
+  connection_rules = {
+    rdp = {}
+  }
+}
+
 resource "cloudflare_zero_trust_access_policy" "bypass" {
   account_id = var.account_id
   name       = "Bypass All"

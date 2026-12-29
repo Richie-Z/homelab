@@ -29,3 +29,8 @@ variable "kas_keluarga_emails" {
   type        = set(string)
   description = "Email addresses allowed by the Kas Keluarga Access policy."
 }
+
+variable "nine_router_emails" {
+  type        = set(string)
+  description = "Email addresses allowed by the 9router Access policy."
+}

@@ -5,7 +5,7 @@ locals {
     "9router" = {
       name         = "9router"
       destinations = ["9router.${var.zone_name}"]
-      policy       = "email"
+      policy       = "nine_router"
     }
     "9router-v1" = {
       name         = "9router"
@@ -110,6 +110,7 @@ locals {
   access_policy_ids = {
     email           = cloudflare_zero_trust_access_policy.email.id
     kas_keluarga    = cloudflare_zero_trust_access_policy.kas_keluarga.id
+    nine_router     = cloudflare_zero_trust_access_policy.nine_router.id
     bypass          = cloudflare_zero_trust_access_policy.bypass.id
     penpot          = local.penpot_policy_id
     opencode_mobile = cloudflare_zero_trust_access_policy.opencode_mobile.id

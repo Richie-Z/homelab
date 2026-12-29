@@ -34,6 +34,24 @@ resource "cloudflare_zero_trust_access_policy" "kas_keluarga" {
   }
 }
 
+resource "cloudflare_zero_trust_access_policy" "nine_router" {
+  account_id = var.account_id
+  name       = "9router"
+  decision   = "allow"
+
+  include = [
+    for email in var.nine_router_emails : {
+      email = {
+        email = email
+      }
+    }
+  ]
+
+  connection_rules = {
+    rdp = {}
+  }
+}
+
 resource "cloudflare_zero_trust_access_policy" "bypass" {
   account_id = var.account_id
   name       = "Bypass All"

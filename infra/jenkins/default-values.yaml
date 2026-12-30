@@ -425,7 +425,7 @@ controller:
     - kubernetes:4568.v451eb_61b_83ea_
     - workflow-aggregator:608.v67378e9d3db_1
     - git:5.11.1
-    - configuration-as-code:2165.vcf993974c8eb_
+    - configuration-as-code:2166.v72b_0b_61a_8482
 
   # If set to false, Jenkins will download the minimum required version of all dependencies.
   # -- Download the minimum required version or latest version of all dependencies
@@ -593,7 +593,7 @@ controller:
         # -- Repository of the image that triggers the reload
         repository: kiwigrid/k8s-sidecar
         # -- Tag for the image that triggers the reload
-        tag: 2.18.1
+        tag: 2.20.1
       imagePullPolicy: IfNotPresent
       # -- Port for sidecar health probes
       healthPort: 8060
@@ -883,11 +883,11 @@ controller:
     serviceMonitorNamespace:
     # -- How often prometheus should scrape metrics
     scrapeInterval: 60s
-
     # Defaults to the default endpoint used by the prometheus plugin
     # -- The endpoint prometheus should get metrics from
     scrapeEndpoint: /prometheus
-
+    # -- ServiceMonitor TLS settings, such as serverName and a CA reference. A non-empty map enables HTTPS scraping.
+    tlsConfig: {}
     # See here: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
     # The `groups` root object is added by default, add the rule entries
     # -- Array of prometheus alerting rules
@@ -1045,6 +1045,8 @@ agent:
   nodeUsageMode: "NORMAL"
   # -- Append Jenkins labels to the agent
   customJenkinsLabels: []
+  # -- Override the entire Jenkins agent label, including the generated label and customJenkinsLabels. Leave empty to use both.
+  jenkinsLabelOverride: ""
   # -- Name of the secret to be used to pull the image
   imagePullSecretName:
   componentName: "jenkins-agent"
@@ -1403,6 +1405,10 @@ networkPolicy:
 rbac:
   # -- Whether RBAC resources are created
   create: true
+  # -- Additional namespaces, besides `agent.namespace`, in which the Jenkins service account may launch agents. The namespaces must already exist
+  agentNamespaces: []
+  # - team-a
+  # - team-b
   # -- Whether the Jenkins service account should be able to read Kubernetes secrets
   readSecrets: false
   # -- Whether the Jenkins service account should be able to use the OpenShift "nonroot" Security Context Constraints

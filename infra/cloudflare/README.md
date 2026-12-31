@@ -50,10 +50,13 @@ from `locals.tf`.
 
 `terraform.tfvars` is gitignored and holds the API token and access emails.
 
-## Google sign-in for Kas Sakaria
+## Google sign-in
 
-Google login is optional. With `kas_keluarga_google_enabled = false` (the
-default), existing login settings stay unchanged.
+Google login is optional. With `google_login_enabled = false` (the default),
+existing login settings stay unchanged. The Google identity provider is
+account-level. Any managed app can opt in by adding `google_login = true` to
+its entry in `locals.access_apps`, optionally setting `session_duration`.
+Kas Keluarga is currently opted in with a 720-hour session.
 
 1. Create an OAuth web client following [Cloudflare's Google guide](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google/).
    Choose **External** and **Web application**. Use
@@ -64,23 +67,23 @@ default), existing login settings stay unchanged.
 2. In the gitignored `terraform.tfvars`, set:
 
    ```hcl
-   kas_keluarga_google_enabled = true
-   google_client_id            = "<client-id>"
-   google_client_secret        = "<client-secret>"
+   google_login_enabled = true
+   google_client_id     = "<client-id>"
+   google_client_secret = "<client-secret>"
    ```
 
    Keep state, backups and saved plans private; they may contain the secret.
-3. Review the plan and apply. Other managed apps are pinned to the account's
-   existing non-Google login methods. Kas Keluarga becomes Google-only with
-   Instant Authentication and a 720-hour session, and its policy requires
-   Google plus an allowed email. Test from a private browser and the installed
-   PWA. Verify an unlisted account is denied and another managed app keeps its
-   prior login.
+3. Review the plan and apply. Managed apps without `google_login = true` are
+   pinned to the account's existing non-Google login methods. Opted-in apps use
+   Google-only Instant Authentication; Kas Keluarga's policy requires Google
+   plus an allowed email. Test from a private browser and the installed PWA.
+   Verify an unlisted account is denied and another managed app keeps its prior
+   login.
 
-To roll back, set `kas_keluarga_google_enabled = false` and apply. The
-Cloudflare API token needs **Access: Organizations, Identity Providers, and
-Groups Write**. Unmanaged apps that inherit all account providers may also
-offer Google once it exists; check the plan and the service token note below.
+To roll back, set `google_login_enabled = false` and apply. The Cloudflare API
+token needs **Access: Organizations, Identity Providers, and Groups Write**.
+Unmanaged apps that inherit all account providers may also offer Google once it
+exists; check the plan and the service token note below.
 
 ## Plan hygiene
 
@@ -89,8 +92,8 @@ omitted Optional attribute shows up as an update on every plan. The values the
 API returns are pinned in config:
 
 - `cloudflare_zero_trust_access_application` — `enable_binding_cookie` and
-  `options_preflight_bypass` are `false`. Only Kas Keluarga with Google login
-  enabled sets `auto_redirect_to_identity` to `true`.
+  `options_preflight_bypass` are `false`. Apps opted into Google login set
+  `auto_redirect_to_identity` to `true` when Google login is enabled.
 - `cloudflare_zero_trust_access_policy` — `connection_rules = { rdp = {} }`,
   the empty block Cloudflare attaches to every policy.
 - `cloudflare_zero_trust_tunnel_cloudflared_config` — `origin_request = {}`

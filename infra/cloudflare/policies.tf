@@ -29,7 +29,7 @@ resource "cloudflare_zero_trust_access_policy" "kas_keluarga" {
     }
   ]
 
-  require = local.google_app != null ? [
+  require = contains(local.google_login_apps, "kas-keluarga") ? [
     { login_method = { id = one(cloudflare_zero_trust_access_identity_provider.google[*].id) } }
   ] : null
 

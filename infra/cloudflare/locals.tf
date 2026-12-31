@@ -48,9 +48,11 @@ locals {
       policy       = "email"
     }
     "kas-keluarga" = {
-      name         = "kas-keluarga"
-      destinations = ["kas-keluarga.${var.zone_name}"]
-      policy       = "kas_keluarga"
+      name             = "kas-keluarga"
+      destinations     = ["kas-keluarga.${var.zone_name}"]
+      policy           = "kas_keluarga"
+      google_login     = true
+      session_duration = "720h"
     }
     multica = {
       name         = "multica"
@@ -111,6 +113,10 @@ locals {
       policy = "bypass"
     }
   }
+
+  google_login_apps = var.google_login_enabled ? [
+    for key, app in local.access_apps : key if try(app.google_login, false)
+  ] : []
 
   access_policy_ids = {
     email           = cloudflare_zero_trust_access_policy.email.id

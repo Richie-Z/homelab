@@ -6,11 +6,11 @@ resource "cloudflare_zero_trust_access_application" "this" {
   domain               = each.value.destinations[0]
   type                 = "self_hosted"
   app_launcher_visible = true
-  session_duration     = each.key == local.google_app ? "720h" : "24h"
-  allowed_idps         = each.key == local.google_app ? cloudflare_zero_trust_access_identity_provider.google[*].id : local.non_google_idps
+  session_duration     = contains(local.google_login_apps, each.key) ? try(each.value.session_duration, "24h") : "24h"
+  allowed_idps         = contains(local.google_login_apps, each.key) ? cloudflare_zero_trust_access_identity_provider.google[*].id : local.non_google_idps
 
   http_only_cookie_attribute = false
-  auto_redirect_to_identity  = each.key == local.google_app
+  auto_redirect_to_identity  = contains(local.google_login_apps, each.key)
   enable_binding_cookie      = false
   options_preflight_bypass   = false
 

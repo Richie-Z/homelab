@@ -30,9 +30,9 @@ variable "kas_keluarga_emails" {
   description = "Email addresses allowed by the Kas Keluarga Access policy."
 }
 
-variable "kas_keluarga_google_enabled" {
+variable "google_login_enabled" {
   type        = bool
-  description = "Use Google-only Instant Authentication for Kas Keluarga."
+  description = "Manage the Google identity provider for Cloudflare Access."
   default     = false
   nullable    = false
 }

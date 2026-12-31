@@ -30,16 +30,11 @@ variable "kas_keluarga_emails" {
   description = "Email addresses allowed by the Kas Keluarga Access policy."
 }
 
-variable "kas_keluarga_google_mode" {
-  type        = string
-  description = "Google login rollout for Kas Keluarga: off, prepare, or enabled."
-  default     = "off"
+variable "kas_keluarga_google_enabled" {
+  type        = bool
+  description = "Use Google-only Instant Authentication for Kas Keluarga."
+  default     = false
   nullable    = false
-
-  validation {
-    condition     = contains(["off", "prepare", "enabled"], var.kas_keluarga_google_mode)
-    error_message = "Choose off, prepare, or enabled."
-  }
 }
 
 variable "google_client_id" {

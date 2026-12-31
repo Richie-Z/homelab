@@ -33,13 +33,6 @@ resource "cloudflare_zero_trust_access_policy" "kas_keluarga" {
     { login_method = { id = one(cloudflare_zero_trust_access_identity_provider.google[*].id) } }
   ] : null
 
-  lifecycle {
-    precondition {
-      condition     = !local.manage_login_methods || length(local.non_google_idps) > 0
-      error_message = "Keep a non-Google login method configured for the other applications and for rollback."
-    }
-  }
-
   connection_rules = {
     rdp = {}
   }

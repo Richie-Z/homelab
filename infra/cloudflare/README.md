@@ -73,17 +73,17 @@ Kas Keluarga is currently opted in with a 720-hour session.
    ```
 
    Keep state, backups and saved plans private; they may contain the secret.
-3. Review the plan and apply. Managed apps without `google_login = true` are
-   pinned to the account's existing non-Google login methods. Opted-in apps use
+3. Review the plan and apply. The Google provider is available account-wide.
+   Apps without `google_login = true` keep their existing login configuration;
+   they inherit all account providers once Google exists. Opted-in apps use
    Google-only Instant Authentication; Kas Keluarga's policy requires Google
    plus an allowed email. Test from a private browser and the installed PWA.
-   Verify an unlisted account is denied and another managed app keeps its prior
-   login.
+   Verify an unlisted account is denied and another managed app still works.
 
 To roll back, set `google_login_enabled = false` and apply. The Cloudflare API
 token needs **Access: Organizations, Identity Providers, and Groups Write**.
-Unmanaged apps that inherit all account providers may also offer Google once it
-exists; check the plan and the service token note below.
+Apps that inherit all account providers may also offer Google once it exists;
+set `allowed_idps` per app if you want to restrict them.
 
 ## Plan hygiene
 

@@ -17,6 +17,9 @@ kaneo:
           enabled: true
           name: kaneo-secrets
           passwordKey: postgres_uri
+  extraEnv:
+    - name: KANEO_VERSION
+      value: "2.54.0-nightly.100a37d"
   resources:
     requests:
       cpu: 100m

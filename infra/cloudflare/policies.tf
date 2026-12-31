@@ -29,6 +29,17 @@ resource "cloudflare_zero_trust_access_policy" "kas_keluarga" {
     }
   ]
 
+  require = local.google_app != null ? [
+    { login_method = { id = one(cloudflare_zero_trust_access_identity_provider.google[*].id) } }
+  ] : local.manage_login_methods ? [] : null
+
+  lifecycle {
+    precondition {
+      condition     = !local.manage_login_methods || contains(values(local.login_methods), "onetimepin")
+      error_message = "Keep One-time PIN configured for the other applications and for rollback."
+    }
+  }
+
   connection_rules = {
     rdp = {}
   }

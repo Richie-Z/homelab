@@ -9,7 +9,7 @@ mock_provider "cloudflare" {
 override_module {
   target          = module.login_methods
   override_during = plan
-  outputs         = { types_by_id = { otp = "onetimepin", existing = "github", google = "google" } }
+  outputs         = { types_by_id = { cloudflare = "cloudflare", existing = "github", google = "google" } }
 }
 
 variables {
@@ -47,7 +47,7 @@ run "pin_existing_methods_before_creating_google" {
   override_module {
     target          = module.login_methods
     override_during = plan
-    outputs         = { types_by_id = { otp = "onetimepin", existing = "github" } }
+    outputs         = { types_by_id = { cloudflare = "cloudflare", existing = "github" } }
   }
 
   assert {
@@ -58,7 +58,7 @@ run "pin_existing_methods_before_creating_google" {
   assert {
     condition = alltrue([
       for app in cloudflare_zero_trust_access_application.this :
-      app.allowed_idps == toset(["otp", "existing"]) && !app.auto_redirect_to_identity
+      app.allowed_idps == toset(["cloudflare", "existing"]) && !app.auto_redirect_to_identity
     ])
     error_message = "Every managed app must keep its existing login methods during setup."
   }
@@ -76,8 +76,9 @@ run "test_provider_before_cutover" {
     condition = (
       cloudflare_zero_trust_access_identity_provider.google[0].type == "google" &&
       cloudflare_zero_trust_access_identity_provider.google[0].config.pkce_enabled &&
-      cloudflare_zero_trust_access_application.this["kas-keluarga"].allowed_idps == toset(["otp", "existing"]) &&
-      length(cloudflare_zero_trust_access_policy.kas_keluarga.require) == 0
+      cloudflare_zero_trust_access_application.this["kas-keluarga"].allowed_idps == toset(["cloudflare", "existing"]) &&
+      !cloudflare_zero_trust_access_application.this["kas-keluarga"].auto_redirect_to_identity &&
+      cloudflare_zero_trust_access_application.this["kas-keluarga"].session_duration == "24h"
     )
     error_message = "Preparing Google must preserve the old login and support rollback."
   }
@@ -97,7 +98,7 @@ run "google_only_for_kas_keluarga" {
       key == "kas-keluarga" ? (
         app.allowed_idps == toset(["google"]) && app.auto_redirect_to_identity && app.session_duration == "720h"
         ) : (
-        app.allowed_idps == toset(["otp", "existing"]) && !app.auto_redirect_to_identity && app.session_duration == "24h"
+        app.allowed_idps == toset(["cloudflare", "existing"]) && !app.auto_redirect_to_identity && app.session_duration == "24h"
       )
     ])
     error_message = "Only Kas Keluarga should use Google Instant Authentication for 30 days."

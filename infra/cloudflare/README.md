@@ -62,15 +62,17 @@ Keep the dashboard open in a separate admin session during the switch.
    to load the local module. Set `kas_keluarga_google_mode = "prepare"` in
    `terraform.tfvars` with both Google credentials omitted. Review the plan
    and apply this step separately before creating Google. Every managed app
-   gets an explicit list of the account's non-Google login methods, including
-   One-time PIN. Check for unexpected changes and see the service token note
-   below. Check unmanaged apps separately: apps that inherit all account
-   providers may also offer Google once it exists.
+   gets an explicit list of the account's existing non-Google login methods
+   (such as One-time PIN or Cloudflare). Check for unexpected changes and see
+   the service token note below. Check unmanaged apps separately: apps that
+   inherit all account providers may also offer Google once it exists.
 2. **Create the OAuth client.** Follow [Cloudflare's Google guide](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google/).
    For personal Google accounts choose **External** and **Web application**.
    Use `https://<team-name>.cloudflareaccess.com` as the JavaScript origin
    and `https://<team-name>.cloudflareaccess.com/cdn-cgi/access/callback`
-   as the redirect URI. The team name is under Zero Trust settings.
+   as the redirect URI. The team name is under Zero Trust settings. If Google
+   leaves the consent screen in testing mode, add the parents' addresses as
+   test users or publish the consent screen.
 3. **Test Google.** Keep `prepare` and set `google_client_id` and
    `google_client_secret` in the ignored `terraform.tfvars`. Protect the
    local state, backups and any saved plans: they can contain the secret.

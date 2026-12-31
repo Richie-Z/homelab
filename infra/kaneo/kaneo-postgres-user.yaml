@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: kaneo-postgres-user
+  namespace: kaneo
+stringData:
+  # sed "s|PASSWORD|$(openssl rand -hex 24)|g" ./infra/kaneo/kaneo-postgres-user.yaml | kubectl apply -f -
+  username: "kaneo"
+  password: "PASSWORD"

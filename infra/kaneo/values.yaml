@@ -4,6 +4,17 @@ kaneo:
     existingSecret:
       enabled: true
       name: kaneo-secrets
+    database:
+      external:
+        enabled: true
+        host: kaneo-postgresql-rw.kaneo.svc.cluster.local
+        port: 5432
+        database: kaneo
+        username: kaneo
+        existingSecret:
+          enabled: true
+          name: kaneo-secrets
+          passwordKey: postgres_uri
   resources:
     requests:
       cpu: 100m
@@ -13,18 +24,7 @@ kaneo:
       memory: 1Gi
 
 postgresql:
-  auth:
-    existingSecret: kaneo-secrets
-  persistence:
-    storageClass: local-path
-    size: 8Gi
-  resources:
-    requests:
-      cpu: 100m
-      memory: 256Mi
-    limits:
-      cpu: 500m
-      memory: 512Mi
+  enabled: false
 
 ingress:
   enabled: true

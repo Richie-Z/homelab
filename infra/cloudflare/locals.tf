@@ -42,6 +42,11 @@ locals {
       destinations = ["jenkins.${var.zone_name}"]
       policy       = "email"
     }
+    kaneo = {
+      name         = "kaneo"
+      destinations = ["kaneo.${var.zone_name}"]
+      policy       = "email"
+    }
     "kas-keluarga" = {
       name         = "kas-keluarga"
       destinations = ["kas-keluarga.${var.zone_name}"]
@@ -143,6 +148,7 @@ locals {
     { name = "opencode", service = "http://127.0.0.1:49374" },
     { name = "nextcloud" },
     { name = "vaultwarden" },
+    { name = "kaneo" },
   ]
 
   tunnel_ingress = [

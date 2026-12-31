@@ -1,4 +1,6 @@
 kaneo:
+  image:
+    tag: "nightly-100a37d"
   env:
     clientUrl: "https://kaneo.dreadwrym.my.id"
     existingSecret:
@@ -29,6 +31,10 @@ postgresql:
 ingress:
   enabled: true
   className: traefik
+  tls:
+    - secretName: kaneo-tls
+      hosts:
+        - kaneo.dreadwrym.my.id
   hosts:
     - host: kaneo.dreadwrym.my.id
       paths:

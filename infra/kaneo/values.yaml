@@ -1,0 +1,38 @@
+kaneo:
+  env:
+    clientUrl: "https://kaneo.dreadwrym.my.id"
+    existingSecret:
+      enabled: true
+      name: kaneo-secrets
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+postgresql:
+  auth:
+    existingSecret: kaneo-secrets
+  persistence:
+    storageClass: local-path
+    size: 8Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: kaneo.dreadwrym.my.id
+      paths:
+        - path: /
+          pathType: Prefix
+          service: kaneo
+          port: 5173

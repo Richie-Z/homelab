@@ -26,6 +26,7 @@ charts=(
 	'vaultwarden|vaultwarden/vaultwarden'
 	'jellyfin|jellyfin/jellyfin'
 	'intel-device-plugins-gpu|intel/intel-device-plugins-gpu'
+	'kaneo|oci://ghcr.io/usekaneo/charts/kaneo'
 )
 
 for entry in "${charts[@]}"; do

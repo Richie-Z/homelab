@@ -1,3 +1,3 @@
 deployment:
   image:
-    tag: "2cb1904"
+    tag: "06fdc82"

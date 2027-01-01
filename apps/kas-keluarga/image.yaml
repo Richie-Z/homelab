@@ -1,3 +1,3 @@
 deployment:
   image:
-    tag: "60b4d99"
+    tag: "da92aca"
